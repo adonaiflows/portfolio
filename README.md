@@ -13,7 +13,6 @@ still CSS perspective (real screenshots set at different depths), so nothing mov
 - Set `NEXT_PUBLIC_SITE_URL` in Vercel once the final domain is known (used for canonical/OG/sitemap).
 
 ## Open TODOs
-- Confirm the free homepage mockup offer and the FAQ answers (`CTA`, `FAQ` in `lib/site.ts`).
 - Pricing or packages (none shown until confirmed).
 - Analytics: the form pushes a `generate_lead` event to `dataLayer`; connect Vercel Analytics or GA4.
 - A headshot for the About section, if wanted.

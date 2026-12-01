@@ -22,7 +22,7 @@ export const NAV = [
 ];
 
 // One offer, repeated everywhere: a free homepage mockup before any money changes hands.
-// TODO(Adonai): confirm you're happy offering this free mockup publicly.
+// Confirmed by Adonai on 2026-12-01.
 export const CTA = { href: "#contact", label: "Get a free mockup" };
 
 // Contact form delivery (same EmailJS service the previous portfolio used; these are public client-side ids).
@@ -197,7 +197,7 @@ export const PROCESS = [
 ];
 // TODO: pricing / packages. Add only real numbers Adonai confirms.
 
-// Answers to the usual objections. TODO(Adonai): confirm each answer matches how you work.
+// Answers to the usual objections. Confirmed by Adonai on 2026-12-01.
 export const FAQ = [
   {
     q: "What does a website cost?",
