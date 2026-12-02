@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #15120e;
-  --color-night-2: #1c1813;
-  --color-surface: #262019;
-  --color-line: rgb(255 236 210 / 0.11);
-  --color-fog: #ffffff;
-  --color-mist: #cbbda8;
+  /* Limewash + adobe palette. "night"/"fog" are legacy names: night = limewash base, fog = ink. */
+  --color-night: #efe6d8;
+  --color-night-2: #e6d9c5;
+  --color-surface: #f9f4ec;
+  --color-line: rgb(74 52 32 / 0.16);
+  --color-fog: #2b2119;
+  --color-mist: #5f5044;
   --color-clay: #c7834a;
-  --color-clay-deep: #b0703a;
+  --color-clay-deep: #9a5631;
+  --color-adobe: #a65f3a;
   --color-sage: #6f8562;
   --color-tan: #b8925f;
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
@@ -17,20 +19,21 @@
 
 html {
   background: var(--color-night);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--color-night);
+  background: var(--color-night) url("/textures/limewash.webp") repeat;
+  background-size: 768px;
   color: var(--color-fog);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: var(--color-clay); color: var(--color-night); }
+::selection { background: var(--color-clay); color: #fff; }
 
 :focus-visible {
-  outline: 2px solid var(--color-clay);
+  outline: 2px solid var(--color-clay-deep);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -42,6 +45,16 @@ section[id] { scroll-margin-top: 84px; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.07;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Darker limewash band, for alternating sections. */
+.wash-2 { background-color: rgb(120 86 52 / 0.07); box-shadow: inset 0 1px 0 var(--color-line), inset 0 -1px 0 var(--color-line); }
+
+/* Terracotta adobe wall, white text. */
+.adobe {
+  background: var(--color-adobe) url("/textures/adobe.webp") repeat;
+  background-size: 768px;
+  color: #fff;
 }

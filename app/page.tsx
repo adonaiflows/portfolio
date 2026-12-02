@@ -27,7 +27,6 @@ export default function Home() {
         <Hero />
         <Problem />
         <Concepts />
-        <ClientWork />
         <Process />
         <Testimonials />
         <Faq />
@@ -42,15 +41,15 @@ export default function Home() {
 
 /* ---------- building blocks ---------- */
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-[0.22em] text-tan">{children}</p>;
+function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+  return <p className={`text-xs font-semibold uppercase tracking-[0.22em] ${light ? "text-white/85" : "text-clay-deep"}`}>{children}</p>;
 }
 
-function PrimaryButton({ className = "", label = CTA.label }: { className?: string; label?: string }) {
+function PrimaryButton({ className = "", label = CTA.label, light = false }: { className?: string; label?: string; light?: boolean }) {
   return (
     <a
       href={CTA.href}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-clay px-7 py-4 font-semibold text-night shadow-[0_10px_30px_-10px_rgb(199_131_74/0.7)] hover:bg-clay-deep ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-semibold ${light ? "bg-surface text-clay-deep hover:bg-white" : "bg-clay-deep text-white shadow-[0_10px_30px_-12px_rgb(154_86_49/0.8)] hover:bg-[#7f4526]"} ${className}`}
     >
       {label}
       <span aria-hidden>→</span>
@@ -73,11 +72,11 @@ function SectionHead({ eyebrow, title, intro, id }: { eyebrow: string; title: Re
 /** A browser window with a real screenshot. */
 function Screen({ src, alt, sizes, priority = false }: { src: string; alt: string; sizes: string; priority?: boolean }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-white/10 bg-surface">
-      <div className="flex items-center gap-1.5 border-b border-white/5 bg-night-2 px-3 py-2" aria-hidden>
-        <span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="h-2 w-2 rounded-full bg-white/15" />
-        <span className="h-2 w-2 rounded-full bg-white/15" />
+    <div className="overflow-hidden rounded-xl border border-black/10 bg-surface">
+      <div className="flex items-center gap-1.5 border-b border-black/5 bg-[#ece3d5] px-3 py-2" aria-hidden>
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+        <span className="h-2 w-2 rounded-full bg-black/15" />
       </div>
       <Image src={src} alt={alt} width={1600} height={1000} sizes={sizes} priority={priority} className="h-auto w-full" />
     </div>
@@ -110,18 +109,18 @@ function DepthPair({
   return (
     <div className="[perspective:1600px]">
       <div className={`relative [transform-style:preserve-3d] ${turn}`}>
-        <div className="shadow-[0_40px_80px_-30px_rgb(0_0_0/0.85)]">
+        <div className="shadow-[0_40px_80px_-30px_rgb(60_35_15/0.55)]">
           <Screen src={image.src} alt={image.alt} sizes="(min-width: 1024px) 560px, 92vw" />
         </div>
         {phone && (
           <div
-            className={`absolute -bottom-[12%] w-[25%] shadow-[0_40px_60px_-20px_rgb(0_0_0/0.9)] [transform:translateZ(90px)] ${side === "left" ? "-right-[3%]" : "-left-[3%]"}`}
+            className={`absolute -bottom-[12%] w-[25%] shadow-[0_40px_60px_-20px_rgb(60_35_15/0.6)] [transform:translateZ(90px)] ${side === "left" ? "-right-[3%]" : "-left-[3%]"}`}
           >
             <Phone src={phone.src} alt={phone.alt} sizes="150px" />
           </div>
         )}
       </div>
-      <div aria-hidden className="mx-auto mt-12 h-6 w-[78%] rounded-[50%] bg-black/45 blur-xl" />
+      <div aria-hidden className="mx-auto mt-12 h-6 w-[78%] rounded-[50%] bg-[rgb(80_50_25/0.28)] blur-xl" />
     </div>
   );
 }
@@ -130,7 +129,8 @@ function DepthPair({
 
 function Hero() {
   const kaylee = TESTIMONIALS[0];
-  const [duggans, daily, santa] = CONCEPTS;
+  const [daily, castle] = CONCEPTS;
+  const sc = PROJECTS[0];
   return (
     <section id="top" className="grain relative overflow-x-clip pt-28 sm:pt-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_50%_at_78%_40%,rgb(199_131_74/0.16),transparent_70%),radial-gradient(40%_40%_at_0%_0%,rgb(111_133_98/0.18),transparent_70%)]" />
@@ -138,7 +138,7 @@ function Hero() {
         <div>
           <Eyebrow>Websites for local businesses</Eyebrow>
           <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.03] tracking-[-0.03em] sm:text-6xl lg:text-[4rem]">
-            Turn the people looking you up into <span className="text-clay">orders and bookings</span>.
+            Turn the people looking you up into <span className="text-clay-deep">orders and bookings</span>.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
             I design and build websites for cafés, spas, gyms and shops, with online ordering and booking built in.
@@ -146,16 +146,16 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <PrimaryButton label="Get my free mockup" />
-            <a href="#work" className="inline-flex items-center justify-center rounded-full border border-line px-7 py-4 font-medium hover:border-fog/40">
+            <a href="#work" className="inline-flex items-center justify-center rounded-full border border-line px-7 py-4 font-medium hover:border-fog/50 bg-surface/40">
               See before &amp; after
             </a>
           </div>
           <p className="mt-4 text-sm text-mist">No cost and no obligation. I usually reply within a day.</p>
 
-          <figure className="mt-10 flex max-w-md items-start gap-3 border-l-2 border-clay/60 pl-4">
+          <figure className="mt-10 flex max-w-md items-start gap-3 border-l-2 border-clay pl-4">
             <Image src={kaylee.photo} alt="" width={40} height={40} className="mt-0.5 h-10 w-10 shrink-0 rounded-full object-cover" />
             <div>
-              <blockquote className="text-[15px] leading-snug text-fog/90">
+              <blockquote className="text-[15px] leading-snug text-fog">
                 &ldquo;He navigates spontaneous tasks with ease and delivers a beautiful outcome.&rdquo;
               </blockquote>
               <figcaption className="mt-1 text-xs text-mist">
@@ -168,24 +168,24 @@ function Hero() {
         {/* Still 3D stack of three real concept sites at different depths. Nothing moves. */}
         <div className="relative mx-auto w-full max-w-[560px] pt-[8%] [perspective:1800px] lg:-mr-12 lg:max-w-none">
           <div className="relative [transform-style:preserve-3d] [transform:rotateY(-20deg)_rotateX(8deg)]">
-            <div className="absolute -top-[16%] left-[18%] w-[80%] opacity-80 shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)] [transform:translateZ(-180px)]">
-              <Screen src={santa.image.src} alt="" sizes="(min-width: 1024px) 440px, 70vw" />
+            <div className="absolute -top-[16%] left-[18%] w-[80%] opacity-80 shadow-[0_30px_60px_-30px_rgb(60_35_15/0.6)] [transform:translateZ(-180px)]">
+              <Screen src={castle.image.src} alt="" sizes="(min-width: 1024px) 440px, 70vw" />
             </div>
-            <div className="relative w-[88%] shadow-[0_50px_90px_-30px_rgb(0_0_0/0.9)]">
-              <Screen src={daily.image.src} alt={daily.image.alt} sizes="(min-width: 1024px) 520px, 80vw" priority />
+            <div className="relative w-[88%] shadow-[0_50px_90px_-30px_rgb(60_35_15/0.6)]">
+              <Screen src={sc.image.src} alt={sc.image.alt} sizes="(min-width: 1024px) 520px, 80vw" priority />
             </div>
-            <div className="absolute -bottom-[18%] right-0 w-[27%] shadow-[0_40px_60px_-20px_rgb(0_0_0/0.95)] [transform:translateZ(120px)]">
-              <Phone src={duggans.phone.src} alt={duggans.phone.alt} sizes="150px" priority />
+            <div className="absolute -bottom-[18%] right-0 w-[27%] shadow-[0_40px_60px_-20px_rgb(60_35_15/0.65)] [transform:translateZ(120px)]">
+              <Phone src={daily.phone.src} alt={daily.phone.alt} sizes="150px" priority />
             </div>
           </div>
-          <div aria-hidden className="mx-auto mt-12 h-8 w-[75%] lg:mt-16 rounded-[50%] bg-black/55 blur-2xl" />
+          <div aria-hidden className="mx-auto mt-12 h-8 w-[75%] lg:mt-16 rounded-[50%] bg-[rgb(80_50_25/0.3)] blur-2xl" />
         </div>
       </div>
 
-      <div className="relative border-y border-line bg-night-2">
+      <div className="relative border-y border-line bg-surface/60">
         <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-3 px-4 py-6 text-sm text-mist sm:px-6 lg:grid-cols-4">
           {[
-            "7 sites designed since October 2026",
+            "Homepages for 10+ local businesses",
             "Online ordering & booking built in",
             "Fast on every phone",
             "Live Shopify store for Sacred Creations",
@@ -226,8 +226,8 @@ function Problem() {
       />
       <ul className="mt-12 grid gap-4 md:grid-cols-3">
         {items.map((it, i) => (
-          <li key={it.title} className="rounded-3xl border border-line bg-night-2 p-7">
-            <span className="font-display text-sm font-medium text-clay">0{i + 1}</span>
+          <li key={it.title} className="rounded-3xl border border-line bg-surface/70 p-7">
+            <span className="font-display text-sm font-medium text-clay-deep">0{i + 1}</span>
             <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.01em]">{it.title}</h3>
             <p className="mt-3 leading-relaxed text-mist">{it.body}</p>
           </li>
@@ -239,24 +239,27 @@ function Problem() {
 
 function Concepts() {
   return (
-    <section id="work" className="border-t border-line bg-night-2">
+    <section id="work" className="wash-2">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
         <SectionHead
-          eyebrow="Before & after"
-          title="Five local businesses, rebuilt to sell"
-          intro="Concept sites I built for real New Mexico businesses with no website or a broken one. Same business, now with a clear way to order or book."
+          eyebrow="Recent work"
+          title="Real brands, and local businesses rebuilt to sell"
+          intro="A live store for a real client first, then homepage mockups for New Mexico businesses with no website or a broken one, shown before and after."
         />
         <div className="mt-16 grid gap-24 lg:gap-32">
+          {PROJECTS.map((p, i) => (
+            <ProjectFeature key={p.slug} project={p} flip={i % 2 === 1} />
+          ))}
           {CONCEPTS.map((c, i) => (
-            <ConceptRow key={c.slug} concept={c} flip={i % 2 === 1} />
+            <ConceptRow key={c.slug} concept={c} flip={(i + PROJECTS.length) % 2 === 1} />
           ))}
         </div>
-        <div className="mt-24 flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-br from-clay/20 via-sage/10 to-transparent p-8 ring-1 ring-clay/25 sm:flex-row sm:items-center sm:p-10">
+        <div className="mt-24 flex flex-col items-start justify-between gap-6 rounded-3xl adobe p-8 shadow-[0_30px_60px_-30px_rgb(80_40_20/0.6)] sm:flex-row sm:items-center sm:p-10">
           <div>
             <p className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Want to see yours?</p>
-            <p className="mt-2 text-mist">I&apos;ll build your homepage mockup the same way, free.</p>
+            <p className="mt-2 text-white/85">I&apos;ll build your homepage mockup the same way, free.</p>
           </div>
-          <PrimaryButton label="Get my free mockup" />
+          <PrimaryButton label="Get my free mockup" light />
         </div>
       </div>
     </section>
@@ -273,36 +276,23 @@ function ConceptRow({ concept: c, flip }: { concept: Concept; flip: boolean }) {
         <p className="text-sm text-mist">Concept · {c.place}</p>
         <h3 className="mt-2 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{c.name}</h3>
         <dl className="mt-6 grid gap-3">
-          <div className="rounded-2xl border border-line bg-night p-5">
+          <div className="rounded-2xl border border-line bg-surface/70 p-5">
             <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-mist">Before</dt>
             <dd className="mt-2 leading-relaxed text-mist">{c.before}</dd>
           </div>
           <div className="rounded-2xl border border-sage/50 bg-sage/15 p-5">
-            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5c9a8]">After</dt>
+            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4a5f3f]">After</dt>
             <dd className="mt-2 leading-relaxed text-fog">{c.after}</dd>
           </div>
         </dl>
         {c.href && (
-          <a href={c.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold text-clay underline-offset-4 hover:underline">
+          <a href={c.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-semibold text-clay-deep underline-offset-4 hover:underline">
             Try the live demo <span aria-hidden>↗</span>
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         )}
       </div>
     </article>
-  );
-}
-
-function ClientWork() {
-  return (
-    <section aria-labelledby="client-title" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
-      <SectionHead id="client-title" eyebrow="Case studies" title="Built for real brands" />
-      <div className="mt-16 grid gap-24 lg:gap-32">
-        {PROJECTS.map((p, i) => (
-          <ProjectFeature key={p.slug} project={p} flip={i % 2 === 1} />
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -327,7 +317,7 @@ function ProjectFeature({ project: p, flip }: { project: Project; flip: boolean 
         </ul>
         <div className="mt-7 flex flex-wrap gap-4">
           {p.links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-clay underline-offset-4 hover:underline">
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-clay-deep underline-offset-4 hover:underline">
               {l.label} <span aria-hidden>↗</span>
               <span className="sr-only">(opens in a new tab)</span>
             </a>
@@ -340,13 +330,13 @@ function ProjectFeature({ project: p, flip }: { project: Project; flip: boolean 
 
 function Process() {
   return (
-    <section id="process" className="border-y border-line bg-night-2">
+    <section id="process" className="wash-2">
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
         <SectionHead eyebrow="How it works" title="See it first. Decide after." intro="You never pay for something you haven't seen." />
         <ol className="mt-14 grid gap-4 lg:grid-cols-3">
           {PROCESS.map((s, i) => (
-            <li key={s.title} className={`relative rounded-3xl border p-7 sm:p-8 ${i === 0 ? "border-clay/50 bg-clay/10" : "border-line bg-night"}`}>
-              <span className={`font-display text-6xl font-bold ${i === 0 ? "text-clay/70" : "text-white/15"}`}>{i + 1}</span>
+            <li key={s.title} className={`relative rounded-3xl border p-7 sm:p-8 ${i === 0 ? "border-clay/50 bg-clay/10" : "border-line bg-surface/70"}`}>
+              <span className={`font-display text-6xl font-bold ${i === 0 ? "text-clay-deep/70" : "text-fog/15"}`}>{i + 1}</span>
               <h3 className="mt-4 font-display text-xl font-bold tracking-[-0.01em]">{s.title}</h3>
               <p className="mt-3 leading-relaxed text-mist">{s.body}</p>
             </li>
@@ -366,9 +356,9 @@ function Testimonials() {
       <SectionHead id="testimonials-title" eyebrow="What people say" title="Kind words" />
       <div className="mt-14 grid gap-4 md:grid-cols-2">
         {TESTIMONIALS.map((t) => (
-          <figure key={t.name} className="flex flex-col justify-between rounded-3xl border border-line bg-night-2 p-7 sm:p-9">
+          <figure key={t.name} className="flex flex-col justify-between rounded-3xl border border-line bg-surface/70 p-7 sm:p-9">
             <blockquote className="text-lg leading-relaxed">
-              <span aria-hidden className="mb-4 block font-display text-5xl leading-none text-clay">&ldquo;</span>
+              <span aria-hidden className="mb-4 block font-display text-5xl leading-none text-clay-deep">&ldquo;</span>
               {t.quote}
             </blockquote>
             <figcaption className="mt-8 flex items-center gap-3">
@@ -387,13 +377,13 @@ function Testimonials() {
 
 function Faq() {
   return (
-    <section id="faq" className="border-t border-line bg-night-2">
+    <section id="faq" className="wash-2">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-32">
         <div>
           <SectionHead eyebrow="Questions" title="Before you ask" />
           <p className="mt-4 text-mist">
             Something else on your mind?{" "}
-            <a href="#contact" className="font-semibold text-clay underline-offset-4 hover:underline">
+            <a href="#contact" className="font-semibold text-clay-deep underline-offset-4 hover:underline">
               Just ask me.
             </a>
           </p>
@@ -403,8 +393,8 @@ function Faq() {
             <details key={f.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-lg font-bold tracking-[-0.01em] sm:text-xl">
                 {f.q}
-                <span aria-hidden className="text-2xl font-normal text-clay group-open:hidden">+</span>
-                <span aria-hidden className="hidden text-2xl font-normal text-clay group-open:inline">−</span>
+                <span aria-hidden className="text-2xl font-normal text-clay-deep group-open:hidden">+</span>
+                <span aria-hidden className="hidden text-2xl font-normal text-clay-deep group-open:inline">−</span>
               </summary>
               <p className="mt-3 max-w-xl leading-relaxed text-mist">{f.a}</p>
             </details>
@@ -430,7 +420,7 @@ function About() {
           <h3 className="mt-10 text-sm font-semibold uppercase tracking-[0.18em] text-fog/80">Tools I use</h3>
           <ul className="mt-4 flex flex-wrap gap-2">
             {STACK.map((s) => (
-              <li key={s} className="rounded-full border border-line bg-night-2 px-3 py-1.5 text-sm text-mist">
+              <li key={s} className="rounded-full border border-line bg-surface/70 px-3 py-1.5 text-sm text-mist">
                 {s}
               </li>
             ))}
@@ -441,7 +431,7 @@ function About() {
           <ol className="mt-6 border-l border-line">
             {EXPERIENCE.map((job) => (
               <li key={job.title} className="relative pb-9 pl-7 last:pb-0">
-                <span aria-hidden className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-clay" />
+                <span aria-hidden className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-clay-deep" />
                 <p className="text-sm text-mist">{job.dates}</p>
                 <h4 className="mt-1 font-display text-xl font-bold tracking-[-0.01em]">{job.title}</h4>
                 <p className="text-mist">{job.company}</p>
@@ -464,25 +454,24 @@ function About() {
 
 function Contact() {
   return (
-    <section id="contact" className="grain relative overflow-hidden border-t border-line">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_60%_at_0%_100%,rgb(199_131_74/0.16),transparent_70%),radial-gradient(40%_50%_at_100%_0%,rgb(111_133_98/0.16),transparent_70%)]" />
+    <section id="contact" className="adobe relative overflow-hidden">
       <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-24 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:py-32">
         <div>
-          <Eyebrow>Free homepage mockup</Eyebrow>
+          <Eyebrow light>Free homepage mockup</Eyebrow>
           <h2 className="mt-3 font-display text-4xl font-bold tracking-[-0.025em] sm:text-5xl">See your new site before you spend a dollar.</h2>
-          <p className="mt-5 text-lg leading-relaxed text-mist">
+          <p className="mt-5 text-lg leading-relaxed text-white/90">
             Tell me your business name and what you want more of. I&apos;ll design your homepage and send it to you.
           </p>
           <ul className="mt-8 grid gap-3 text-[15px]">
             {["No cost, no obligation", "Built with your real photos and details", "A reply within about a day"].map((x) => (
               <li key={x} className="flex items-center gap-3">
-                <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-sage/25 text-xs text-[#b5c9a8]">✓</span>
+                <span aria-hidden className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white/20 text-xs text-white">✓</span>
                 {x}
               </li>
             ))}
           </ul>
         </div>
-        <div className="rounded-3xl border border-line bg-night-2/90 p-6 sm:p-8">
+        <div className="rounded-3xl border border-black/10 bg-surface p-6 text-fog shadow-[0_30px_60px_-30px_rgb(60_25_10/0.7)] sm:p-8">
           <ContactForm />
         </div>
       </div>
@@ -497,7 +486,7 @@ function Footer() {
         <p>
           © {new Date().getFullYear()} {PERSON.name}. {PERSON.role}.
         </p>
-        <a href={CTA.href} className="font-semibold text-clay hover:underline">
+        <a href={CTA.href} className="font-semibold text-clay-deep hover:underline">
           {CTA.label}
         </a>
       </div>
@@ -509,7 +498,7 @@ function Footer() {
 function MobileCta() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-night/95 px-4 py-3 backdrop-blur md:hidden">
-      <a href={CTA.href} className="flex w-full items-center justify-center gap-2 rounded-full bg-clay py-3.5 font-semibold text-night">
+      <a href={CTA.href} className="flex w-full items-center justify-center gap-2 rounded-full bg-clay-deep py-3.5 font-semibold text-white">
         Get my free mockup <span aria-hidden>→</span>
       </a>
     </div>

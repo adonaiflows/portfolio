@@ -47,54 +47,29 @@ export type Project = {
   links: { href: string; label: string }[];
 };
 
+// Client work. Sacred Creations always leads the page.
 export const PROJECTS: Project[] = [
   {
     slug: "sacred-creations",
     name: "Sacred Creations",
     label: "Client · Skincare brand · Albuquerque, NM",
     summary:
-      "A one-product skincare brand selling Liquid Gold, a handmade frankincense face oil. The goal: make a single bottle feel worth $66 and send every visitor straight to checkout.",
+      "A one-product skincare brand selling Liquid Gold, a handmade frankincense face oil. The goal: make a single bottle feel worth $66 and make buying it effortless.",
     built: [
-      "Editorial, photo-led site built around the brand's real product photography",
-      "Drag-to-turn bottle viewer made from 40 product frames, so shoppers can see the label up close",
-      "Custom Shopify theme for the live store, with a one-tap buy button repeated through the page",
+      "A custom Shopify theme for the live store, built around the brand's real product photography",
+      "Drag-to-turn bottle viewer on the product page, so shoppers can see the label up close",
+      "Buy and Add to cart buttons kept one tap away on every page, phone included",
     ],
-    stack: ["Next.js", "Three.js", "Shopify Liquid", "Tailwind"],
+    stack: ["Shopify Liquid", "Next.js", "Tailwind"],
     image: {
-      src: "/work/sc-home.webp",
-      alt: "Sacred Creations home page: two bottles of Liquid Gold oil on sandstone with the headline Deep hydration, made with intention",
+      src: "/work/sc-home-d.webp",
+      alt: "Sacred Creations live store home page: two bottles of Liquid Gold oil on sandstone with the headline Deep hydration, made with intention",
     },
     phone: {
-      src: "/work/sc-home-phone.webp",
-      alt: "Sacred Creations home page on a phone",
-    },
-    detail: {
-      src: "/work/sc-product.webp",
-      alt: "Liquid Gold product page with a bottle in a limewash niche and a drag to turn control",
+      src: "/work/sc-product-p.webp",
+      alt: "Liquid Gold product page on a phone",
     },
     links: [{ href: "https://sacredcreations.shop", label: "Visit the live store" }],
-  },
-  {
-    slug: "yes-organics",
-    name: "Yes Organic Boutique & Spa",
-    label: "Concept redesign · Spa & nail boutique · Albuquerque, NM",
-    summary:
-      "An unsolicited redesign for an organic spa and natural nail boutique, showing how their site could turn more visitors into booked appointments.",
-    built: [
-      "A Book Now chooser that sends guests to the right booking page for the spa or the nail boutique",
-      "Their full apothecary catalogue, 97 products, brought into one searchable shop page",
-      "A calm 3D herbal-drop hero that loads after the headline and button, never before",
-    ],
-    stack: ["Next.js", "React Three Fiber", "Tailwind", "Square"],
-    image: {
-      src: "/work/yo-home.webp",
-      alt: "Yes Organic home page concept with the headline Organic facials, natural nails and massage and a 3D herbal drop",
-    },
-    phone: {
-      src: "/work/yo-home-phone.webp",
-      alt: "Yes Organic home page concept on a phone",
-    },
-    links: [{ href: "https://yes-organics.vercel.app", label: "View the live demo" }],
   },
 ];
 
@@ -109,18 +84,12 @@ export type Concept = {
   href?: string; // TODO: add each Vercel demo link once Adonai imports adonaiflows/prospect-demos
 };
 
-// Five concept sites for local businesses that are not clients (adonaiflows/prospect-demos).
-// "Before" facts come from the demos' README, checked on Google Maps and the live sites on Nov 22, 2026.
+// Concept homepages for local businesses that are not clients. Order matters: Daily Rituals first,
+// then the most current mockups (prospect-demos-mockups.vercel.app). Swap entries as new ones go live.
+// "Before" facts come from Google Maps and each business's own site (checked Nov 22 and Dec 1, 2026).
+const MOCKUPS = "https://prospect-demos-mockups.vercel.app";
+
 export const CONCEPTS: Concept[] = [
-  {
-    slug: "duggans-coffee",
-    name: "Duggan's Coffee",
-    place: "Coffee & breakfast · Albuquerque (UNM)",
-    before: "No website, despite 390+ Google reviews.",
-    after: "Order ahead from a phone, pick a pickup time, and walk in to a hot cup.",
-    image: { src: "/work/duggans-coffee-order-d.webp", alt: "Duggan's Coffee concept order page with the headline Skip the line. Keep the plate." },
-    phone: { src: "/work/duggans-coffee-p.webp", alt: "Duggan's Coffee concept home page on a phone" },
-  },
   {
     slug: "daily-rituals",
     name: "Daily Rituals",
@@ -131,31 +100,44 @@ export const CONCEPTS: Concept[] = [
     phone: { src: "/work/daily-rituals-order-p.webp", alt: "Daily Rituals concept order page on a phone" },
   },
   {
-    slug: "santa-cecilia",
-    name: "Santa Cecilia",
-    place: "Patio café · Albuquerque (Old Town)",
-    before: "No website and no phone number listed anywhere.",
-    after: "Hours, directions and order-ahead pickup, one tap from the first screen.",
-    image: { src: "/work/santa-cecilia-d.webp", alt: "Santa Cecilia concept home page with the headline Coffee on the patio in Old Town" },
-    phone: { src: "/work/santa-cecilia-order-p.webp", alt: "Santa Cecilia concept order page on a phone" },
+    slug: "castle-coffee",
+    name: "Castle Coffee",
+    place: "Three coffee shops · Albuquerque & Rio Rancho",
+    before: "An old template site. Ordering lives on a separate page, and the homepage has no menu, no reviews and no clear order button.",
+    after: "Order ahead for all three shops, with their 4.9-star Google rating up front.",
+    image: { src: "/work/castle-coffee-d.webp", alt: "Castle Coffee concept home page with the headline Servant minded. Coffee inspired. Community focused." },
+    phone: { src: "/work/castle-coffee-p.webp", alt: "Castle Coffee concept home page on a phone" },
+    href: `${MOCKUPS}/castle-coffee/`,
   },
   {
-    slug: "banya-spa",
-    name: "Massage & Banya Spa",
-    place: "Banya & massage · Santa Fe",
-    before: "A default WordPress site still showing pandemic notices.",
-    after: "A calm walkthrough of how a session works, so first-timers feel ready to call and book.",
-    image: { src: "/work/banya-spa-d.webp", alt: "Banya Spa concept home page with the headline Heat, cold, rest. The banya, in Santa Fe." },
-    phone: { src: "/work/banya-spa-p.webp", alt: "Banya Spa concept home page on a phone" },
+    slug: "able-strength",
+    name: "Able Strength Fitness",
+    place: "Gym · Rio Rancho",
+    before: "The class schedule is a Word file download, and the free trial just says “call us.”",
+    after: "The free day pass and the class schedule on the first screen, one tap to claim.",
+    image: { src: "/work/able-strength-d.webp", alt: "Able Strength concept home page with the headline Train with coaches who fight, lift and compete" },
+    phone: { src: "/work/able-strength-p.webp", alt: "Able Strength concept home page on a phone" },
+    href: `${MOCKUPS}/able-strength/`,
   },
   {
-    slug: "x-tactics",
-    name: "X-Tactics",
-    place: "Training & performance · Rio Rancho",
-    before: "A broken template site with no secure connection.",
-    after: "A free-consult button up front and memberships laid out plainly.",
-    image: { src: "/work/x-tactics-d.webp", alt: "X-Tactics concept home page with the headline Train with 27 years of military and law-enforcement experience" },
-    phone: { src: "/work/x-tactics-p.webp", alt: "X-Tactics concept home page on a phone" },
+    slug: "raven-blues",
+    name: "Raven Blues",
+    place: "Coffeehouse · Old Town Albuquerque",
+    before: "No website. The only link is Instagram, so tourists searching on their phones find nothing to tap.",
+    after: "Hours, menu and order-ahead, steps from the plaza, on any phone.",
+    image: { src: "/work/raven-blues-d.webp", alt: "Raven Blues concept home page with the headline Old Town coffee, worth the drive across town" },
+    phone: { src: "/work/raven-blues-p.webp", alt: "Raven Blues concept home page on a phone" },
+    href: `${MOCKUPS}/raven-blues/`,
+  },
+  {
+    slug: "latte-corazon",
+    name: "Latte Corazón",
+    place: "Coffee stand · Rio Rancho",
+    before: "A perfect 5.0 on Google, but the only “website” is a bare ordering page.",
+    after: "Hours, favorite drinks and order-ahead that morning customers can actually find.",
+    image: { src: "/work/latte-corazon-d.webp", alt: "Latte Corazón concept home page with the headline Small stand. Big-hearted coffee." },
+    phone: { src: "/work/latte-corazon-p.webp", alt: "Latte Corazón concept home page on a phone" },
+    href: `${MOCKUPS}/latte-corazon/`,
   },
 ];
 
@@ -250,12 +232,12 @@ export const OVERVIEW =
 // Web work timeline. Coding Temple and Adonai & Kaylee lines are verbatim from the previous portfolio.
 export const EXPERIENCE = [
   {
-    title: "Five concept sites for local businesses",
-    company: "Duggan's Coffee, Daily Rituals, Santa Cecilia, Massage & Banya Spa, X-Tactics",
-    dates: "November 2026",
+    title: "Homepage mockups for local businesses",
+    company: "Daily Rituals, Castle Coffee, Able Strength, Raven Blues, Latte Corazón and more",
+    dates: "November 2026 - Present",
     points: [
-      "Checked each business on Google Maps and on its current site, then built a concept that fixes what was costing them customers.",
-      "Online ordering with pickup times for the three cafés; clear booking paths for the spa and the gym.",
+      "Checked each business on Google Maps and on its current site, then built a homepage that fixes what was costing them customers.",
+      "Order-ahead for cafés and coffee stands; free-trial and booking paths for gyms and spas.",
     ],
   },
   {
@@ -271,8 +253,8 @@ export const EXPERIENCE = [
     company: "Sacred Creations",
     dates: "October 2026 - Present",
     points: [
-      "Designed and built the Liquid Gold site around the brand's own photography, with a drag-to-turn bottle viewer.",
-      "Ported it to a custom Shopify theme that now runs the live store.",
+      "Designed and built the Liquid Gold store around the brand's own photography, with a drag-to-turn bottle viewer.",
+      "Custom Shopify theme that runs the live store at sacredcreations.shop.",
     ],
   },
   {

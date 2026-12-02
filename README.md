@@ -3,6 +3,8 @@
 Personal site presenting Adonai as a web designer and developer for local businesses.
 Next.js (App Router) + TypeScript + Tailwind. No JavaScript animation and no WebGL: the 3D look is
 still CSS perspective (real screenshots set at different depths), so nothing moves on its own.
+Background: generated limewash and adobe textures in `public/textures/`. Work order: Sacred Creations,
+Daily Rituals, then the newest mockups (`PROJECTS`, `CONCEPTS` in `lib/site.ts`).
 
 - `npm run dev` / `npm run build` / `npm run lint`
 - All copy and facts live in `lib/site.ts`. Text from the previous portfolio is kept verbatim there.
