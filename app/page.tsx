@@ -8,6 +8,9 @@ import {
   FAQ,
   OVERVIEW,
   PACKAGES,
+  CARE_PLANS,
+  CARE_NOTES,
+  ADD_ONS,
   PERSON,
   PROCESS,
   PROJECTS,
@@ -360,6 +363,7 @@ function Pricing() {
         title="Clear prices. No surprises."
         intro="Start with a free homepage mockup. If you love it, pick the package that fits."
       />
+
       <ul className="mt-14 grid items-stretch gap-4 lg:grid-cols-3">
         {PACKAGES.map((p) => (
           <li
@@ -367,12 +371,12 @@ function Pricing() {
             className={`relative flex flex-col rounded-3xl border p-7 sm:p-8 ${p.featured ? "adobe border-transparent shadow-[0_30px_60px_-30px_rgb(80_40_20/0.6)]" : "border-line bg-surface/70"}`}
           >
             {p.featured && (
-              <span className="absolute -top-3 left-7 rounded-full bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-clay-deep">Best for bookings</span>
+              <span className="absolute -top-3 left-7 rounded-full bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-clay-deep">Best for growing leads</span>
             )}
             <h3 className="font-display text-2xl font-bold tracking-[-0.01em]">{p.name}</h3>
             <p className={`mt-2 text-[15px] leading-relaxed ${p.featured ? "text-white/90" : "text-mist"}`}>{p.fit}</p>
-            <p className="mt-6 flex items-baseline gap-2">
-              <span className="font-display text-5xl font-bold tracking-[-0.02em]">{p.price}</span>
+            <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
+              <span className="font-display text-[2.6rem] font-bold leading-none tracking-[-0.02em]">{p.price}</span>
               <span className={`text-sm ${p.featured ? "text-white/85" : "text-mist"}`}>{p.note}</span>
             </p>
             <ul className="mt-6 grid gap-2.5 text-[15px]">
@@ -383,10 +387,59 @@ function Pricing() {
                 </li>
               ))}
             </ul>
+            <div className="mt-auto pt-6">
+              <p className={`border-t pt-5 text-sm ${p.featured ? "border-white/25 text-white/90" : "border-line text-mist"}`}>Payment: {p.payment}</p>
+            </div>
           </li>
         ))}
       </ul>
-      <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+      <p className="mt-5 text-sm text-mist">Your project is scheduled once the deposit clears. Bank transfer, card and check accepted.</p>
+
+      <div className="mt-20">
+        <h3 className="font-display text-3xl font-bold tracking-[-0.02em]">Care Plans</h3>
+        <p className="mt-3 max-w-2xl text-mist">Launch is the beginning. Hosting is included in every plan, so your site stays fast, secure and working for your business.</p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {CARE_PLANS.map((c) => (
+            <li key={c.name} className="rounded-3xl border border-line bg-surface/70 p-7">
+              <h4 className="font-display text-xl font-bold">{c.name}</h4>
+              <p className="mt-3 flex items-baseline gap-2">
+                <span className="font-display text-4xl font-bold tracking-[-0.02em]">{c.price}</span>
+                <span className="text-sm text-mist">per month</span>
+              </p>
+              <ul className="mt-5 grid gap-2 text-[15px]">
+                {c.points.map((pt) => (
+                  <li key={pt} className="flex gap-3">
+                    <span aria-hidden className="text-[#4a5f3f]">✓</span>
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-5 grid gap-1 text-sm text-mist">
+          {CARE_NOTES.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-20 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <h3 className="font-display text-3xl font-bold tracking-[-0.02em]">Add-ons</h3>
+          <p className="mt-3 text-mist">Add any of these to a package.</p>
+        </div>
+        <dl className="divide-y divide-line border-y border-line">
+          {ADD_ONS.map((a) => (
+            <div key={a.name} className="flex items-baseline justify-between gap-6 py-4">
+              <dt>{a.name}</dt>
+              <dd className="shrink-0 font-semibold">{a.price}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="mt-14 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <PrimaryButton label="Get my free mockup first" />
         <p className="text-sm text-mist">You see your homepage before you pay anything.</p>
       </div>

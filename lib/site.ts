@@ -178,39 +178,102 @@ export const PROCESS = [
     body: "I handle the domain, hosting and launch, then keep the site fast, secure and up to date.",
   },
 ];
-// Packages from Adonai's Services and Investment sheet (approved for the site 2026-12-02).
+// Everything below is from Adonai's "Services and Investment" sheet (Sacred Creations Web Studio, uploaded PDF).
+// Keep it in sync with that sheet; never round or invent prices.
 export const PACKAGES = [
   {
     name: "Essential",
     price: "$1,333",
     note: "one-time",
-    fit: "For cafés, stands and small shops that need to be found and ordered from.",
-    points: ["Up to 5 pages", "Live in about 3 weeks", "50% to start, 50% before launch"],
+    fit: "New and service businesses that need a sharp, credible presence.",
+    points: [
+      "Up to 5 pages",
+      "Custom design on a proven layout system",
+      "Editing of your copy",
+      "Technical SEO and Google setup",
+      "Contact form",
+      "2 rounds of revisions",
+      "3 weeks",
+    ],
+    payment: "50% to begin, 50% before launch",
     featured: false,
   },
   {
     name: "Signature",
     price: "$4,400",
     note: "one-time",
-    fit: "For studios, gyms and multi-location businesses that run on bookings.",
-    points: ["Up to 10 pages", "Booking, email list and reviews built in", "Live in 5 to 6 weeks", "50% to start, 50% before launch"],
+    fit: "Established businesses ready to stand out and grow leads.",
+    points: [
+      "Up to 10 pages",
+      "Fully custom design",
+      "One signature 3D scene",
+      "Homepage copy written for you",
+      "SEO plus conversion tracking",
+      "Booking, email list and reviews",
+      "3 rounds of revisions",
+      "5 to 6 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
     featured: true,
   },
   {
-    name: "Care Plan",
-    price: "$99+",
-    note: "per month",
-    fit: "Keep the site fast, safe and fresh after launch.",
-    points: ["Hosting", "Updates", "30 minutes of edits a month"],
+    name: "Immersive",
+    price: "From $9,500",
+    note: "custom scope",
+    fit: "Brands that want a website people talk about.",
+    points: [
+      "Custom scope",
+      "Fully custom design and art direction",
+      "Full 3D experience across the site",
+      "All core copy written for you",
+      "SEO, conversion tracking and keyword strategy",
+      "E-commerce, booking and custom tools",
+      "3 rounds of revisions per phase",
+      "8 to 10 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
     featured: false,
   },
+];
+
+export const CARE_PLANS = [
+  {
+    name: "Essential Care",
+    price: "$99",
+    points: ["Hosting, SSL and backups", "Security and software updates", "Uptime monitoring", "30 minutes of content updates a month", "Quarterly performance report", "Reply within 2 business days"],
+  },
+  {
+    name: "Growth Care",
+    price: "$249",
+    points: ["Everything in Essential Care", "2 hours of content updates a month", "Monthly performance report", "SEO and Google Business upkeep", "Reply within 1 business day"],
+  },
+  {
+    name: "Partner Care",
+    price: "$499",
+    points: ["Everything in Growth Care", "5 hours of content updates a month", "A new page or landing page every month", "Quarterly strategy call", "Same-business-day replies"],
+  },
+];
+
+export const CARE_NOTES = [
+  "Care Plans start on launch day with a 3-month minimum, then run month to month.",
+  "Work beyond your plan hours is $95 an hour, always approved by you first.",
+];
+
+export const ADD_ONS = [
+  { name: "Additional page", price: "$350" },
+  { name: "Custom 3D scene or product model", price: "From $1,200" },
+  { name: "Professional copywriting, per page", price: "$250" },
+  { name: "Logo refresh and brand guide", price: "$950" },
+  { name: "Online store setup (up to 25 products)", price: "From $1,500" },
+  { name: "Google Business Profile setup and optimization", price: "$300" },
+  { name: "Rush delivery (timeline cut by up to half)", price: "+25% of project fee" },
 ];
 
 // Answers to the usual objections. Confirmed by Adonai on 2026-12-01.
 export const FAQ = [
   {
     q: "What does a website cost?",
-    a: "Essential sites start at $1,333 and Signature sites at $4,400, paid half to start and half before launch. The homepage mockup is free either way.",
+    a: "Essential is $1,333, Signature is $4,400 and Immersive starts at $9,500, all listed under Pricing. Essential is paid half to begin and half before launch; Signature and Immersive are 50% to begin, 25% at design approval and 25% before launch. The homepage mockup is free either way.",
   },
   {
     q: "Is the mockup really free?",
