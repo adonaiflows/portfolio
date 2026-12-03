@@ -178,39 +178,199 @@ export const PROCESS = [
     body: "I handle the domain, hosting and launch, then keep the site fast, secure and up to date.",
   },
 ];
-// Packages from Adonai's Services and Investment sheet (approved for the site 2026-12-02).
+// Everything below is from Adonai's "Services and Investment" sheet (Sacred Creations Web Studio, uploaded PDF).
+// Keep it in sync with that sheet; never round or invent prices.
 export const PACKAGES = [
   {
     name: "Essential",
     price: "$1,333",
     note: "one-time",
-    fit: "For cafés, stands and small shops that need to be found and ordered from.",
-    points: ["Up to 5 pages", "Live in about 3 weeks", "50% to start, 50% before launch"],
+    fit: "New and service businesses that need a sharp, credible presence.",
+    points: [
+      "Up to 5 pages",
+      "Custom design on a proven layout system",
+      "Editing of your copy",
+      "Technical SEO and Google setup",
+      "Contact form",
+      "2 rounds of revisions",
+      "3 weeks",
+    ],
+    payment: "50% to begin, 50% before launch",
     featured: false,
   },
   {
     name: "Signature",
     price: "$4,400",
     note: "one-time",
-    fit: "For studios, gyms and multi-location businesses that run on bookings.",
-    points: ["Up to 10 pages", "Booking, email list and reviews built in", "Live in 5 to 6 weeks", "50% to start, 50% before launch"],
+    fit: "Established businesses ready to stand out and grow leads.",
+    points: [
+      "Up to 10 pages",
+      "Fully custom design",
+      "One signature 3D scene",
+      "Homepage copy written for you",
+      "SEO plus conversion tracking",
+      "Booking, email list and reviews",
+      "3 rounds of revisions",
+      "5 to 6 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
     featured: true,
   },
   {
-    name: "Care Plan",
-    price: "$99+",
-    note: "per month",
-    fit: "Keep the site fast, safe and fresh after launch.",
-    points: ["Hosting", "Updates", "30 minutes of edits a month"],
+    name: "Immersive",
+    price: "From $9,500",
+    note: "custom scope",
+    fit: "Brands that want a website people talk about.",
+    points: [
+      "Custom scope",
+      "Fully custom design and art direction",
+      "Full 3D experience across the site",
+      "All core copy written for you",
+      "SEO, conversion tracking and keyword strategy",
+      "E-commerce, booking and custom tools",
+      "3 rounds of revisions per phase",
+      "8 to 10 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
     featured: false,
   },
+];
+
+export const CARE_PLANS = [
+  {
+    name: "Essential Care",
+    price: "$99",
+    points: ["Hosting, SSL and backups", "Security and software updates", "Uptime monitoring", "30 minutes of content updates a month", "Quarterly performance report", "Reply within 2 business days"],
+  },
+  {
+    name: "Growth Care",
+    price: "$249",
+    points: ["Everything in Essential Care", "2 hours of content updates a month", "Monthly performance report", "SEO and Google Business upkeep", "Reply within 1 business day"],
+  },
+  {
+    name: "Partner Care",
+    price: "$499",
+    points: ["Everything in Growth Care", "5 hours of content updates a month", "A new page or landing page every month", "Quarterly strategy call", "Same-business-day replies"],
+  },
+];
+
+export const CARE_NOTES = [
+  "Care Plans start on launch day with a 3-month minimum, then run month to month. Work beyond your plan hours is $95 an hour, always approved by you first.",
+  "Sites not on a Care Plan are handed off to client-managed hosting at launch.",
+];
+
+export const ADD_ONS = [
+  { name: "Additional page", price: "$350" },
+  { name: "Custom 3D scene or product model", price: "From $1,200" },
+  { name: "Professional copywriting, per page", price: "$250" },
+  { name: "Logo refresh and brand guide", price: "$950" },
+  { name: "Online store setup (up to 25 products)", price: "From $1,500" },
+  { name: "Google Business Profile setup and optimization", price: "$300" },
+  { name: "Rush delivery (timeline cut by up to half)", price: "+25% of project fee" },
+];
+
+export const PAYMENT_NOTE = "Your project is scheduled once the deposit clears. Bank transfer, card and check accepted.";
+
+// From Adonai's "Online Store Services and Investment" sheet (uploaded 2026-12-03).
+export const STORE_PACKAGES = [
+  {
+    name: "Store Starter",
+    price: "$2,400",
+    note: "one-time",
+    fit: "Shops getting their products online the right way.",
+    points: [
+      "Up to 30 products loaded by us",
+      "Custom-styled storefront on a proven layout",
+      "Secure checkout with cards, Apple Pay and Google Pay",
+      "Shipping rates and tax rules set up",
+      "Discount codes",
+      "Technical SEO and Google setup",
+      "One live training session",
+      "2 rounds of revisions",
+      "3 to 4 weeks",
+    ],
+    payment: "50% to begin, 50% before launch",
+    featured: false,
+  },
+  {
+    name: "Store Signature",
+    price: "$5,800",
+    note: "one-time",
+    fit: "Growing shops ready to sell more to the customers they have.",
+    points: [
+      "Up to 100 products loaded by us",
+      "Fully custom storefront design",
+      "One 3D product feature on the homepage",
+      "Plus label printing and local pickup",
+      "Email list, abandoned-cart emails and reviews",
+      "Google Shopping listings and sales tracking",
+      "Two recorded training sessions",
+      "3 rounds of revisions",
+      "6 to 8 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
+    featured: true,
+  },
+  {
+    name: "Store Immersive",
+    price: "From $9,500",
+    note: "custom scope",
+    fit: "Brands that want a store people talk about.",
+    points: [
+      "Your full catalog loaded by us",
+      "Fully custom design and art direction",
+      "3D product viewer on product pages",
+      "Plus multiple carriers and international shipping",
+      "Plus gift cards and bundles",
+      "Plus keyword strategy",
+      "Team training and a written playbook",
+      "3 rounds of revisions per phase",
+      "10 to 12 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
+    featured: false,
+  },
+];
+
+export const STORE_CARE_PLANS = [
+  {
+    name: "Store Essential",
+    price: "$149",
+    points: ["Hosting, security, backups and monitoring", "Monthly checkout and order-flow testing", "2 hours a month (about 12 new listings)", "Promotions and banners on request", "Quarterly performance and sales report", "Reply within 2 business days"],
+  },
+  {
+    name: "Store Growth",
+    price: "$299",
+    points: ["Everything in Store Essential", "Weekly checkout testing", "4 hours a month (about 25 new listings)", "Promotions and banners included", "One email campaign a month", "SEO upkeep and a monthly report", "Reply within 1 business day"],
+  },
+  {
+    name: "Store Partner",
+    price: "$549",
+    points: ["Everything in Store Growth", "8 hours a month (about 50 new listings)", "Two email campaigns a month", "Monthly report with recommendations", "Quarterly strategy call", "Same-business-day replies"],
+  },
+];
+
+export const STORE_CARE_NOTES = [
+  "A new listing is a product with your photos and details supplied: we write the description, set the price and publish it. Plan on about six listings an hour.",
+  "Care Plans start on launch day with a 3-month minimum, then run month to month. Work beyond your plan hours is $95 an hour, always approved by you first.",
+  "Billed to you directly by their providers: your store platform subscription, domain, payment processing fees and any paid apps. We set them up in your name.",
+];
+
+export const STORE_ADD_ONS = [
+  { name: "Bulk product loading, per listing (minimum 25)", price: "$8" },
+  { name: "3D product viewer, per product", price: "$175" },
+  { name: "Email flows: welcome, abandoned cart, post-purchase", price: "$450" },
+  { name: "Google Shopping and Merchant Center setup", price: "$300" },
+  { name: "Wholesale ordering portal", price: "From $900" },
+  { name: "Additional page", price: "$350" },
+  { name: "Multi-vendor marketplace (other sellers list on your site)", price: "Custom quote" },
 ];
 
 // Answers to the usual objections. Confirmed by Adonai on 2026-12-01.
 export const FAQ = [
   {
     q: "What does a website cost?",
-    a: "Essential sites start at $1,333 and Signature sites at $4,400, paid half to start and half before launch. The homepage mockup is free either way.",
+    a: "Websites start at $1,333 and online stores at $2,400; every package is listed under Pricing. Starter packages are paid half to begin and half before launch; Signature and Immersive are 50% to begin, 25% at design approval and 25% before launch. The homepage mockup is free either way.",
   },
   {
     q: "Is the mockup really free?",

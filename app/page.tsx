@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Header } from "@/components/ui/Header";
+import { PricingTabs } from "@/components/ui/PricingTabs";
 import {
   CONCEPTS,
   CTA,
@@ -8,6 +9,14 @@ import {
   FAQ,
   OVERVIEW,
   PACKAGES,
+  CARE_PLANS,
+  CARE_NOTES,
+  ADD_ONS,
+  PAYMENT_NOTE,
+  STORE_PACKAGES,
+  STORE_CARE_PLANS,
+  STORE_CARE_NOTES,
+  STORE_ADD_ONS,
   PERSON,
   PROCESS,
   PROJECTS,
@@ -358,35 +367,34 @@ function Pricing() {
       <SectionHead
         eyebrow="Pricing"
         title="Clear prices. No surprises."
-        intro="Start with a free homepage mockup. If you love it, pick the package that fits."
+        intro="Websites and online stores, priced up front. Start with a free homepage mockup, then pick the package that fits."
       />
-      <ul className="mt-14 grid items-stretch gap-4 lg:grid-cols-3">
-        {PACKAGES.map((p) => (
-          <li
-            key={p.name}
-            className={`relative flex flex-col rounded-3xl border p-7 sm:p-8 ${p.featured ? "adobe border-transparent shadow-[0_30px_60px_-30px_rgb(80_40_20/0.6)]" : "border-line bg-surface/70"}`}
-          >
-            {p.featured && (
-              <span className="absolute -top-3 left-7 rounded-full bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-clay-deep">Best for bookings</span>
-            )}
-            <h3 className="font-display text-2xl font-bold tracking-[-0.01em]">{p.name}</h3>
-            <p className={`mt-2 text-[15px] leading-relaxed ${p.featured ? "text-white/90" : "text-mist"}`}>{p.fit}</p>
-            <p className="mt-6 flex items-baseline gap-2">
-              <span className="font-display text-5xl font-bold tracking-[-0.02em]">{p.price}</span>
-              <span className={`text-sm ${p.featured ? "text-white/85" : "text-mist"}`}>{p.note}</span>
-            </p>
-            <ul className="mt-6 grid gap-2.5 text-[15px]">
-              {p.points.map((pt) => (
-                <li key={pt} className="flex gap-3">
-                  <span aria-hidden className={p.featured ? "text-white" : "text-[#4a5f3f]"}>✓</span>
-                  {pt}
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+      <PricingTabs
+        paymentNote={PAYMENT_NOTE}
+        sheets={[
+          {
+            id: "websites",
+            label: "Websites",
+            packages: PACKAGES,
+            careTitle: "Care Plans",
+            careIntro: "Launch is the beginning. Hosting is included in every plan, so your site stays fast, secure and working for your business.",
+            care: CARE_PLANS,
+            careNotes: CARE_NOTES,
+            addOns: ADD_ONS,
+          },
+          {
+            id: "stores",
+            label: "Online stores",
+            packages: STORE_PACKAGES,
+            careTitle: "Store Care Plans",
+            careIntro: "A store earns money every day, so someone watches checkout, loads new products and keeps everything current. Hosting, security and monitoring are in every plan.",
+            care: STORE_CARE_PLANS,
+            careNotes: STORE_CARE_NOTES,
+            addOns: STORE_ADD_ONS,
+          },
+        ]}
+      />
+      <div className="mt-14 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
         <PrimaryButton label="Get my free mockup first" />
         <p className="text-sm text-mist">You see your homepage before you pay anything.</p>
       </div>
