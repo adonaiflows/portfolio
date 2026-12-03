@@ -255,8 +255,8 @@ export const CARE_PLANS = [
 ];
 
 export const CARE_NOTES = [
-  "Care Plans start on launch day with a 3-month minimum, then run month to month.",
-  "Work beyond your plan hours is $95 an hour, always approved by you first.",
+  "Care Plans start on launch day with a 3-month minimum, then run month to month. Work beyond your plan hours is $95 an hour, always approved by you first.",
+  "Sites not on a Care Plan are handed off to client-managed hosting at launch.",
 ];
 
 export const ADD_ONS = [
@@ -269,11 +269,108 @@ export const ADD_ONS = [
   { name: "Rush delivery (timeline cut by up to half)", price: "+25% of project fee" },
 ];
 
+export const PAYMENT_NOTE = "Your project is scheduled once the deposit clears. Bank transfer, card and check accepted.";
+
+// From Adonai's "Online Store Services and Investment" sheet (uploaded 2026-12-03).
+export const STORE_PACKAGES = [
+  {
+    name: "Store Starter",
+    price: "$2,400",
+    note: "one-time",
+    fit: "Shops getting their products online the right way.",
+    points: [
+      "Up to 30 products loaded by us",
+      "Custom-styled storefront on a proven layout",
+      "Secure checkout with cards, Apple Pay and Google Pay",
+      "Shipping rates and tax rules set up",
+      "Discount codes",
+      "Technical SEO and Google setup",
+      "One live training session",
+      "2 rounds of revisions",
+      "3 to 4 weeks",
+    ],
+    payment: "50% to begin, 50% before launch",
+    featured: false,
+  },
+  {
+    name: "Store Signature",
+    price: "$5,800",
+    note: "one-time",
+    fit: "Growing shops ready to sell more to the customers they have.",
+    points: [
+      "Up to 100 products loaded by us",
+      "Fully custom storefront design",
+      "One 3D product feature on the homepage",
+      "Plus label printing and local pickup",
+      "Email list, abandoned-cart emails and reviews",
+      "Google Shopping listings and sales tracking",
+      "Two recorded training sessions",
+      "3 rounds of revisions",
+      "6 to 8 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
+    featured: true,
+  },
+  {
+    name: "Store Immersive",
+    price: "From $9,500",
+    note: "custom scope",
+    fit: "Brands that want a store people talk about.",
+    points: [
+      "Your full catalog loaded by us",
+      "Fully custom design and art direction",
+      "3D product viewer on product pages",
+      "Plus multiple carriers and international shipping",
+      "Plus gift cards and bundles",
+      "Plus keyword strategy",
+      "Team training and a written playbook",
+      "3 rounds of revisions per phase",
+      "10 to 12 weeks",
+    ],
+    payment: "50% to begin, 25% at design approval, 25% before launch",
+    featured: false,
+  },
+];
+
+export const STORE_CARE_PLANS = [
+  {
+    name: "Store Essential",
+    price: "$149",
+    points: ["Hosting, security, backups and monitoring", "Monthly checkout and order-flow testing", "2 hours a month (about 12 new listings)", "Promotions and banners on request", "Quarterly performance and sales report", "Reply within 2 business days"],
+  },
+  {
+    name: "Store Growth",
+    price: "$299",
+    points: ["Everything in Store Essential", "Weekly checkout testing", "4 hours a month (about 25 new listings)", "Promotions and banners included", "One email campaign a month", "SEO upkeep and a monthly report", "Reply within 1 business day"],
+  },
+  {
+    name: "Store Partner",
+    price: "$549",
+    points: ["Everything in Store Growth", "8 hours a month (about 50 new listings)", "Two email campaigns a month", "Monthly report with recommendations", "Quarterly strategy call", "Same-business-day replies"],
+  },
+];
+
+export const STORE_CARE_NOTES = [
+  "A new listing is a product with your photos and details supplied: we write the description, set the price and publish it. Plan on about six listings an hour.",
+  "Care Plans start on launch day with a 3-month minimum, then run month to month. Work beyond your plan hours is $95 an hour, always approved by you first.",
+  "Billed to you directly by their providers: your store platform subscription, domain, payment processing fees and any paid apps. We set them up in your name.",
+];
+
+export const STORE_ADD_ONS = [
+  { name: "Bulk product loading, per listing (minimum 25)", price: "$8" },
+  { name: "3D product viewer, per product", price: "$175" },
+  { name: "Email flows: welcome, abandoned cart, post-purchase", price: "$450" },
+  { name: "Google Shopping and Merchant Center setup", price: "$300" },
+  { name: "Wholesale ordering portal", price: "From $900" },
+  { name: "Additional page", price: "$350" },
+  { name: "Multi-vendor marketplace (other sellers list on your site)", price: "Custom quote" },
+];
+
 // Answers to the usual objections. Confirmed by Adonai on 2026-12-01.
 export const FAQ = [
   {
     q: "What does a website cost?",
-    a: "Essential is $1,333, Signature is $4,400 and Immersive starts at $9,500, all listed under Pricing. Essential is paid half to begin and half before launch; Signature and Immersive are 50% to begin, 25% at design approval and 25% before launch. The homepage mockup is free either way.",
+    a: "Websites start at $1,333 and online stores at $2,400; every package is listed under Pricing. Starter packages are paid half to begin and half before launch; Signature and Immersive are 50% to begin, 25% at design approval and 25% before launch. The homepage mockup is free either way.",
   },
   {
     q: "Is the mockup really free?",
