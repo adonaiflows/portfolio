@@ -7,6 +7,7 @@ import {
   EXPERIENCE,
   FAQ,
   OVERVIEW,
+  PACKAGES,
   PERSON,
   PROCESS,
   PROJECTS,
@@ -28,6 +29,7 @@ export default function Home() {
         <Problem />
         <Concepts />
         <Process />
+        <Pricing />
         <Testimonials />
         <Faq />
         <About />
@@ -345,6 +347,48 @@ function Process() {
         <div className="mt-10">
           <PrimaryButton label="Start with step 1, free" />
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Pricing() {
+  return (
+    <section id="pricing" className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
+      <SectionHead
+        eyebrow="Pricing"
+        title="Clear prices. No surprises."
+        intro="Start with a free homepage mockup. If you love it, pick the package that fits."
+      />
+      <ul className="mt-14 grid items-stretch gap-4 lg:grid-cols-3">
+        {PACKAGES.map((p) => (
+          <li
+            key={p.name}
+            className={`relative flex flex-col rounded-3xl border p-7 sm:p-8 ${p.featured ? "adobe border-transparent shadow-[0_30px_60px_-30px_rgb(80_40_20/0.6)]" : "border-line bg-surface/70"}`}
+          >
+            {p.featured && (
+              <span className="absolute -top-3 left-7 rounded-full bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-clay-deep">Best for bookings</span>
+            )}
+            <h3 className="font-display text-2xl font-bold tracking-[-0.01em]">{p.name}</h3>
+            <p className={`mt-2 text-[15px] leading-relaxed ${p.featured ? "text-white/90" : "text-mist"}`}>{p.fit}</p>
+            <p className="mt-6 flex items-baseline gap-2">
+              <span className="font-display text-5xl font-bold tracking-[-0.02em]">{p.price}</span>
+              <span className={`text-sm ${p.featured ? "text-white/85" : "text-mist"}`}>{p.note}</span>
+            </p>
+            <ul className="mt-6 grid gap-2.5 text-[15px]">
+              {p.points.map((pt) => (
+                <li key={pt} className="flex gap-3">
+                  <span aria-hidden className={p.featured ? "text-white" : "text-[#4a5f3f]"}>✓</span>
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <PrimaryButton label="Get my free mockup first" />
+        <p className="text-sm text-mist">You see your homepage before you pay anything.</p>
       </div>
     </section>
   );
