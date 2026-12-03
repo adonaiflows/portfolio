@@ -15,7 +15,6 @@ Daily Rituals, then the newest mockups (`PROJECTS`, `CONCEPTS` in `lib/site.ts`)
 - Set `NEXT_PUBLIC_SITE_URL` in Vercel once the final domain is known (used for canonical/OG/sitemap).
 
 ## Open TODOs
-- Pricing or packages (none shown until confirmed).
 - Analytics: the form pushes a `generate_lead` event to `dataLayer`; connect Vercel Analytics or GA4.
 - A headshot for the About section, if wanted.
 - Live links for the five concept sites (add `href` in `CONCEPTS` once each is on Vercel).

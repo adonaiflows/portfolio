@@ -17,6 +17,7 @@ export const PERSON = {
 export const NAV = [
   { href: "#work", label: "Work" },
   { href: "#process", label: "How it works" },
+  { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
   { href: "#about", label: "About" },
 ];
@@ -177,13 +178,39 @@ export const PROCESS = [
     body: "I handle the domain, hosting and launch, then keep the site fast, secure and up to date.",
   },
 ];
-// TODO: pricing / packages. Add only real numbers Adonai confirms.
+// Packages from Adonai's Services and Investment sheet (approved for the site 2026-12-02).
+export const PACKAGES = [
+  {
+    name: "Essential",
+    price: "$1,333",
+    note: "one-time",
+    fit: "For cafés, stands and small shops that need to be found and ordered from.",
+    points: ["Up to 5 pages", "Live in about 3 weeks", "50% to start, 50% before launch"],
+    featured: false,
+  },
+  {
+    name: "Signature",
+    price: "$4,400",
+    note: "one-time",
+    fit: "For studios, gyms and multi-location businesses that run on bookings.",
+    points: ["Up to 10 pages", "Booking, email list and reviews built in", "Live in 5 to 6 weeks", "50% to start, 50% before launch"],
+    featured: true,
+  },
+  {
+    name: "Care Plan",
+    price: "$99+",
+    note: "per month",
+    fit: "Keep the site fast, safe and fresh after launch.",
+    points: ["Hosting", "Updates", "30 minutes of edits a month"],
+    featured: false,
+  },
+];
 
 // Answers to the usual objections. Confirmed by Adonai on 2026-12-01.
 export const FAQ = [
   {
     q: "What does a website cost?",
-    a: "It depends on the pages and features you need, like online ordering or booking. You get a clear quote before any work starts, and the homepage mockup is free either way.",
+    a: "Essential sites start at $1,333 and Signature sites at $4,400, paid half to start and half before launch. The homepage mockup is free either way.",
   },
   {
     q: "Is the mockup really free?",
