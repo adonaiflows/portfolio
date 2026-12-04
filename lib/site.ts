@@ -279,7 +279,7 @@ export const STORE_PACKAGES = [
     note: "one-time",
     fit: "Shops getting their products online the right way.",
     points: [
-      "Up to 30 products loaded by us",
+      "Up to 30 products loaded for you",
       "Custom-styled storefront on a proven layout",
       "Secure checkout with cards, Apple Pay and Google Pay",
       "Shipping rates and tax rules set up",
@@ -298,10 +298,10 @@ export const STORE_PACKAGES = [
     note: "one-time",
     fit: "Growing shops ready to sell more to the customers they have.",
     points: [
-      "Up to 100 products loaded by us",
+      "Up to 100 products loaded for you",
       "Fully custom storefront design",
       "One 3D product feature on the homepage",
-      "Plus label printing and local pickup",
+      "Shipping label printing and local pickup",
       "Email list, abandoned-cart emails and reviews",
       "Google Shopping listings and sales tracking",
       "Two recorded training sessions",
@@ -317,12 +317,13 @@ export const STORE_PACKAGES = [
     note: "custom scope",
     fit: "Brands that want a store people talk about.",
     points: [
-      "Your full catalog loaded by us",
+      "Everything in Store Signature",
+      "Your full catalog loaded for you",
       "Fully custom design and art direction",
       "3D product viewer on product pages",
-      "Plus multiple carriers and international shipping",
-      "Plus gift cards and bundles",
-      "Plus keyword strategy",
+      "Multiple carriers and international shipping",
+      "Gift cards and bundles",
+      "Keyword strategy",
       "Team training and a written playbook",
       "3 rounds of revisions per phase",
       "10 to 12 weeks",
@@ -351,9 +352,9 @@ export const STORE_CARE_PLANS = [
 ];
 
 export const STORE_CARE_NOTES = [
-  "A new listing is a product with your photos and details supplied: we write the description, set the price and publish it. Plan on about six listings an hour.",
+  "A new listing is a product with your photos and details supplied: I write the description, set the price and publish it. Plan on about six listings an hour.",
   "Care Plans start on launch day with a 3-month minimum, then run month to month. Work beyond your plan hours is $95 an hour, always approved by you first.",
-  "Billed to you directly by their providers: your store platform subscription, domain, payment processing fees and any paid apps. We set them up in your name.",
+  "Billed to you directly by their providers: your store platform subscription, domain, payment processing fees and any paid apps. I set them up in your name.",
 ];
 
 export const STORE_ADD_ONS = [
@@ -370,7 +371,7 @@ export const STORE_ADD_ONS = [
 export const FAQ = [
   {
     q: "What does a website cost?",
-    a: "Websites start at $1,333 and online stores at $2,400; every package is listed under Pricing. Starter packages are paid half to begin and half before launch; Signature and Immersive are 50% to begin, 25% at design approval and 25% before launch. The homepage mockup is free either way.",
+    a: "Websites start at $1,333 and online stores at $2,400; every package is listed under Pricing. Essential and Store Starter are paid half to begin and half before launch; every other package is 50% to begin, 25% at design approval and 25% before launch. The homepage mockup is free either way.",
   },
   {
     q: "Is the mockup really free?",
@@ -407,7 +408,7 @@ export const TESTIMONIALS = [
     quote:
       "Adonai is a dedicated and creative individual who consistently demonstrated excellent communication and collaboration skills. His ability to translate conceptual ideas into functional solutions, as seen in his innovative yoga app capstone project, truly sets him apart.",
     name: "Travis Peck",
-    role: "Instructor of Coding Temple",
+    role: "Instructor at Coding Temple",
     photo: "/people/travis.webp",
   },
 ];
@@ -421,7 +422,7 @@ export const EXPERIENCE = [
   {
     title: "Homepage mockups for local businesses",
     company: "Daily Rituals, Castle Coffee, Able Strength, Raven Blues, Latte Corazón and more",
-    dates: "November 2026 - Present",
+    dates: "November 2026 – Present",
     points: [
       "Checked each business on Google Maps and on its current site, then built a homepage that fixes what was costing them customers.",
       "Order-ahead for cafés and coffee stands; free-trial and booking paths for gyms and spas.",
@@ -430,7 +431,7 @@ export const EXPERIENCE = [
   {
     title: "Concept redesign",
     company: "Yes Organic Boutique & Spa",
-    dates: "October 2026 - November 2026",
+    dates: "October 2026 – November 2026",
     points: [
       "Multi-page Next.js site with a 3D hero, a Book Now chooser for the spa and nail boutique, and a 97-product shop page.",
     ],
@@ -438,7 +439,7 @@ export const EXPERIENCE = [
   {
     title: "Website & Shopify theme",
     company: "Sacred Creations",
-    dates: "October 2026 - Present",
+    dates: "October 2026 – Present",
     points: [
       "Designed and built the Liquid Gold store around the brand's own photography, with a drag-to-turn bottle viewer.",
       "Custom Shopify theme that runs the live store at sacredcreations.shop.",
@@ -447,7 +448,7 @@ export const EXPERIENCE = [
   {
     title: "Software Engineer Intern",
     company: "Coding Temple",
-    dates: "February 2024 - Present",
+    dates: "February 2024 – Present",
     points: [
       "Developed and maintained robust, scalable web applications utilizing a full stack of technologies including HTML, Python, React, and Flask.",
       "Created dynamic and responsive UIs using React, focusing on enhancing user engagement and interaction, while implementing server-side logic and routing using Flask, ensuring smooth data flow and efficient request handling.",
@@ -456,7 +457,7 @@ export const EXPERIENCE = [
   {
     title: "Facilitator | CEO",
     company: "Adonai & Kaylee | Holistic Wellness",
-    dates: "July 2022 - Present",
+    dates: "July 2022 – Present",
     points: ["Enhanced our digital presence through website development, optimizing user experience and operations."],
   },
 ];
